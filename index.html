@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>James' Games'</title>
+  <style>
+    /* =====================================================================
+       JAMES' GAMES' - DESIGN SYSTEM & THEMES
+       ===================================================================== */
+    :root {
+      --bg-dark: #0b071e;
+      --panel-bg: rgba(23, 17, 49, 0.88);
+      --panel-border: rgba(255, 255, 255, 0.12);
+      --primary: #4e54c8;
+      --primary-neon: #8f94fb;
+      --secondary: #fb8500;
+      --secondary-neon: #ffb703;
+      --accent: #f72585;
+      --success: #4cc9f0;
+      --success-dark: #06d6a0;
+      --danger: #ff4757;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-radius: 20px;
+      --font-family: 'Comic Sans MS', 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif;
+    }
+
+    body.retro-mode {
+      --bg-dark: #02010a;
+      --panel-bg: rgba(5, 5, 20, 0.95);
+      --text: #39ff14;
+      --text-muted: #00e5ff;
+      --primary: #ff007f;
+      --primary-neon: #ff00ff;
+      --success-dark: #39ff14;
+      --font-family: 'Courier New', monospace;
+    }
+
+    body.dyslexia-font {
+      --font-family: 'Arial', 'Verdana', sans-serif !important;
+      letter-spacing: 0.14em !important;
+      line-height: 1.8 !important;
+    }
+
+    body.high-contrast {
+      --bg-dark: #000000;
+      --panel-bg: #111111;
+      --text: #ffffff;
+      --text-muted: #eeeeee;
+      --primary-neon: #0000ff;
+      --secondary-neon: #ffff00;
+      --success-dark: #00ff00;
+      --panel-border: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: var(--bg-dark);
+      background-image: radial-gradient(circle at top right, #1d1540, var(--bg-dark));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: all 0.3s ease;
+    }
+
+    header {
+      background: rgba(11, 7, 30, 0.92);
+      border-bottom: 1px solid var(--panel-border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text);
+      text-shadow: 0 0 10px rgba(143, 148, 251, 0.5);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-badge {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--panel-border);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 50px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #fff;
+    }
+
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-neon)); }
+    .btn-secondary { background: linear-gradient(135deg, var(--secondary), var(--secondary-neon)); color: #210; }
+    .btn-accent { background: var(--accent); }
+    .btn-outline { background: transparent; border: 2px solid var(--panel-border); color: var(--text); }
+    .btn-outline:hover { background: rgba(255,255,255,0.08); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(255, 255, 255, 0.12); }
+
+    main {
+      flex: 1;
+      padding: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .trial-banner {
+      background: linear-gradient(90deg, #ff7b00, #ffae00);
+      border-radius: 12px;
+      padding: 10px 16px;
+      text-align: center;
+      font-weight: bold;
+      color: #1e1100;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(253, 120, 0, 0.25);
+    }
+
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      position: relative;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 850px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+
+    .profile-banner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .mascot-display {
+      width: 130px;
+      height: 130px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .game-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .game-card:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--primary-neon);
+      transform: scale(1.02);
+    }
+
+    .letters-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+
+    .slot {
+      min-width: 54px;
+      height: 72px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid var(--panel-border);
+      border-radius: 14px;
+      font-size: 2.2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .slot.active {
+      border-color: var(--primary-neon);
+      box-shadow: 0 0 16px var(--primary-neon);
+      color: #fff;
+    }
+
+    .slot.correct {
+      background: rgba(6, 214, 160, 0.15);
+      border-color: var(--success-dark);
+      color: var(--success-dark);
+    }
+
+    .slot.wrong {
+      background: rgba(255, 71, 87, 0.15);
+      border-color: var(--danger);
+      color: var(--danger);
+      animation: wiggle 0.4s ease;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .keyboard-box {
+      background: rgba(11, 7, 30, 0.95);
+      border-radius: var(--border-radius);
+      padding: 16px;
+      border: 1px solid var(--panel-border);
+      margin-top: 20px;
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .key-cap {
+      min-width: 42px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--panel-border);
+      color: var(--text);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.1s;
+    }
+
+    .key-cap.highlight {
+      background: var(--secondary-neon);
+      color: #000;
+      box-shadow: 0 0 14px var(--secondary-neon);
+      transform: scale(1.06);
+    }
+
+    .key-cap.space-bar {
+      min-width: 220px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(5, 3, 15, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .modal-content {
+      background: #130d31;
+      border: 1px solid var(--panel-border);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 10000;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <header>
+    <div class="brand-title" onclick="app.navigate('home')">
+      <span>🧒 James' Games'</span>
+    </div>
+    <div class="nav-stats">
+      <div class="stat-badge">🪙 <span id="headerTokens">0</span></div>
+      <div class="stat-badge">⭐ Lvl <span id="headerLevel">1</span></div>
+      <div class="stat-badge">🔥 <span id="headerStreak">0</span></div>
+      <button class="btn btn-outline" onclick="app.toggleRetro()" title="Retro Mode">🕹️</button>
+      <button class="btn btn-outline" onclick="app.toggleMute()" id="muteBtn" title="Sound">🔊</button>
+      <button class="btn btn-primary" onclick="app.openModal('parentPinModal')">🔒 Parent PIN</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="trial-banner" id="trialBanner">
+      🎉 Free Trial active! Until Dec 1, 2026 — <span id="trialDays">365</span> days left
+    </div>
+
+    <!-- HOME SCREEN -->
+    <section id="homeView" class="view-panel">
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="profile-banner">
+            <div class="mascot-display" id="mascotSvgWrap"></div>
+            <div>
+              <h2 id="welcomeUserHeader">Hi, James! 👋</h2>
+              <p style="color: var(--text-muted); margin: 6px 0 14px 0;">Your joyful typing and spelling adventure awaits.</p>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <select id="ageSelector" class="btn btn-outline" onchange="app.changeAge(this.value)">
+                  <option value="3-5">Ages 3–5 (Toddler Phonics)</option>
+                  <option value="6-8">Ages 6–8 (Primary Explorer)</option>
+                  <option value="9-12">Ages 9–12 (Word Master)</option>
+                </select>
+                <select id="diffSelector" class="btn btn-outline" onchange="app.changeDiff(this.value)">
+                  <option value="beginner">Beginner Mode (No Timer)</option>
+                  <option value="medium">Medium Mode (Streaks)</option>
+                  <option value="expert">Expert Mode (Strict)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: center; text-align: center;">
+          <h3>Words Today</h3>
+          <h1 style="font-size: 3rem; color: var(--success-dark); margin: 8px 0;" id="goalsWordCount">0 / 25</h1>
+          <p style="color: var(--text-muted);">Reach 25 words to unlock bonus tokens!</p>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom: 12px;">Choose a Game Mode:</h2>
+      <div class="game-grid">
+        <div class="game-card" onclick="app.startMode('adventure')">
+          <h3>🚀 Adventure Mode</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">Advance along story paths by typing words.</p>
+        </div>
+        <div class="game-card" onclick="app.startMode('complete')">
+          <h3>🧩 Complete the Word</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">Identify and type the missing letter.</p>
+        </div>
+        <div class="game-card" onclick="app.startMode('beat')">
+          <h3>🎵 Type on the Beat</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">Type in rhythm with synthesizer audio beats.</p>
+        </div>
+        <div class="game-card" onclick="app.startMode('marathon')">
+          <h3>⏱️ 5-Minute Marathon</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">Type as many correct words as you can.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="gameplayView" class="view-panel" style="display: none;">
+      <div class="card" style="text-align: center;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 id="modeTitle">Adventure Quest</h3>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-outline" onclick="app.speakWord()">🔊 Hear</button>
+            <button class="btn btn-outline" onclick="app.triggerPetHelper()">🐾 Pet Help</button>
+            <button class="btn btn-outline" onclick="app.navigate('home')">Exit</button>
+          </div>
+        </div>
+
+        <div style="font-size: 5rem; line-height: 1; margin: 10px 0;" id="currentEmoji">🐱</div>
+        <div class="letters-container" id="wordSlotsWrap"></div>
+        <div id="wordHint" style="font-style: italic; color: var(--text-muted); margin-bottom: 20px;"></div>
+
+        <div class="keyboard-box" id="virtualKeyboard"></div>
+      </div>
+    </section>
+
+    <!-- PARENT PIN MODAL -->
+    <div class="modal-backdrop" id="parentPinModal">
+      <div class="modal-content">
+        <h3>🔒 Parent Security PIN</h3>
+        <p style="color: var(--text-muted); margin: 8px 0 16px 0;">Default PIN is 1234</p>
+        <input type="password" id="pinInput" maxlength="6" style="font-size: 2rem; text-align: center; width: 160px; background: rgba(0,0,0,0.3); color: #fff; border: 1px solid var(--panel-border); border-radius: 12px; padding: 6px; margin-bottom: 16px;">
+        <div style="display: flex; gap: 10px; justify-content: center;">
+          <button class="btn btn-primary" onclick="app.checkParentPin()">Submit</button>
+          <button class="btn btn-outline" onclick="app.closeModal('parentPinModal')">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PET HELPER MODAL -->
+    <div class="modal-backdrop" id="petHelpModal">
+      <div class="modal-content">
+        <div style="font-size: 3.5rem;">🐶</div>
+        <h3 style="margin: 8px 0;">Wonder Pup is Here!</h3>
+        <p id="petMnemonicText" style="font-style: italic; color: var(--secondary-neon); margin: 12px 0; font-size: 1.1rem;"></p>
+        <button class="btn btn-primary" onclick="app.closeModal('petHelpModal')">Got It!</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* =====================================================================
+       WORD BANK & PHONICS ENGINE
+       ===================================================================== */
+    const WORD_BANK = {
+      '3-5': [
+        { word: "CAT", hint: "A friendly pet that meows.", emoji: "🐱", mnemonic: "C-A-T: Cute And Tiny!" },
+        { word: "DOG", hint: "A playful pet that barks.", emoji: "🐶", mnemonic: "D-O-G: Dogs Often Growl!" },
+        { word: "SUN", hint: "Bright star warming the earth.", emoji: "☀️", mnemonic: "S-U-N: Shining Up Natural!" },
+        { word: "HAT", hint: "You wear this on your head.", emoji: "🎩", mnemonic: "H-A-T: Hats Always Tip!" },
+        { word: "PIG", hint: "A cheerful pink farm animal.", emoji: "🐷", mnemonic: "P-I-G: Playful In Grass!" }
+      ],
+      '6-8': [
+        { word: "FROG", hint: "A green jumper near the pond.", emoji: "🐸", mnemonic: "F-R-O-G: Fast River Omnivore Green!" },
+        { word: "STAR", hint: "Glowing point in the night sky.", emoji: "⭐", mnemonic: "S-T-A-R: Shining Together Above Radiant!" },
+        { word: "CAKE", hint: "Sweet birthday baked treat.", emoji: "🎂", mnemonic: "C-A-K-E: Delicious celebration dessert!" },
+        { word: "RAINBOW", hint: "Colors after rain.", emoji: "🌈", mnemonic: "Rain + Bow = Rainbow!" }
+      ],
+      '9-12': [
+        { word: "SPACE", hint: "The infinite cosmic expanse.", emoji: "🌌", mnemonic: "S-P-A-C-E: Stars Planets And Cosmic Energy!" },
+        { word: "ECOSYSTEM", hint: "Community of living organisms.", emoji: "🌿", mnemonic: "Eco connects nature together!" },
+        { word: "TAMAGOTCHI", hint: "90s handheld virtual pet.", emoji: "🐣", mnemonic: "Pocket pet that beeps for care!" },
+        { word: "BUSTA RHYMES", hint: "Fast-flowing lyrical 90s hip-hop icon.", emoji: "🎤", mnemonic: "Flipmode rhythm powerhouse!" }
+      ]
+    };
+
+    /* =====================================================================
+       VECTOR MASCOT (TODDLER JAMES - LONG BLONDE HAIR)
+       ===================================================================== */
+    function renderMascotSVG() {
+      return `
+        <svg viewBox="0 0 100 100" width="100" height="100">
+          <!-- Toddler Head -->
+          <circle cx="50" cy="52" r="34" fill="#fed7aa" />
+          <!-- Rosy Cheeks -->
+          <circle cx="36" cy="56" r="6" fill="#fca5a5" opacity="0.7" />
+          <circle cx="64" cy="56" r="6" fill="#fca5a5" opacity="0.7" />
+          <!-- Big Expressive Eyes -->
+          <circle cx="42" cy="48" r="4.5" fill="#1e293b" />
+          <circle cx="44" cy="46" r="1.5" fill="#ffffff" />
+          <circle cx="58" cy="48" r="4.5" fill="#1e293b" />
+          <circle cx="60" cy="46" r="1.5" fill="#ffffff" />
+          <!-- Cheerful Smile -->
+          <path d="M 44 60 Q 50 66 56 60" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Long Flowing Blonde Hair -->
+          <path d="M 18 42 Q 50 16 82 42 Q 78 78 50 80 Q 22 78 18 42 Z" fill="#fde047" stroke="#eab308" stroke-width="1.5" />
+          <path d="M 28 38 Q 40 32 40 45 Q 32 42 28 38 Z" fill="#fef08a" />
+        </svg>
+      `;
+    }
+
+    /* =====================================================================
+       WEB AUDIO SYNTHESIZER
+       ===================================================================== */
+    class WebAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      }
+      playTone(freq, type = 'sine', duration = 0.12, vol = 0.2) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch(e) {}
+      }
+      playCorrect() {
+        this.playTone(523.25, 'triangle', 0.1, 0.22);
+        setTimeout(() => this.playTone(659.25, 'triangle', 0.12, 0.22), 80);
+        setTimeout(() => this.playTone(783.99, 'triangle', 0.16, 0.22), 160);
+      }
+      playMistake() {
+        this.playTone(180, 'sawtooth', 0.14, 0.18);
+      }
+      playFanfare() {
+        [440, 554.37, 659.25, 880].forEach((f, i) => {
+          setTimeout(() => this.playTone(f, 'triangle', 0.18, 0.25), i * 110);
+        });
+      }
+    }
+
+    /* =====================================================================
+       GAMEPLAY ENGINE
+       ===================================================================== */
+    class GameEngine {
+      constructor() {
+        this.sound = new WebAudioEngine();
+        this.tokens = parseInt(localStorage.getItem('jg_tokens')) || 0;
+        this.level = parseInt(localStorage.getItem('jg_level')) || 1;
+        this.streak = 0;
+        this.wordsTypedToday = parseInt(localStorage.getItem('jg_words_today')) || 0;
+        this.currentAge = '3-5';
+        this.currentDiff = 'beginner';
+        this.activeMode = 'adventure';
+        this.activeWordObj = null;
+        this.charIndex = 0;
+      }
+
+      init() {
+        document.getElementById('mascotSvgWrap').innerHTML = renderMascotSVG();
+        this.calculateTrialDays();
+        this.buildKeyboard();
+        this.updateStats();
+        this.navigate('home');
+
+        window.addEventListener('keydown', (e) => {
+          if (['INPUT', 'SELECT'].includes(e.target.tagName)) return;
+          let k = e.key.toUpperCase();
+          if (e.code === 'Space') k = ' ';
+          this.handleKey(k);
+        });
+      }
+
+      calculateTrialDays() {
+        const target = new Date('2026-12-01');
+        const now = new Date();
+        const diff = Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+        document.getElementById('trialDays').textContent = diff;
+      }
+
+      navigate(view) {
+        document.querySelectorAll('.view-panel').forEach(v => v.style.display = 'none');
+        const target = document.getElementById(view + 'View');
+        if (target) target.style.display = 'block';
+      }
+
+      openModal(id) {
+        document.getElementById(id).style.display = 'flex';
+      }
+
+      closeModal(id) {
+        document.getElementById(id).style.display = 'none';
+      }
+
+      openParentPinModal() {
+        document.getElementById('pinInput').value = '';
+        this.openModal('parentPinModal');
+      }
+
+      checkParentPin() {
+        const pin = document.getElementById('pinInput').value;
+        if (pin === '1234') {
+          alert("Parent Area Unlocked! (Analytics, curriculum, and settings access ready).");
+          this.closeModal('parentPinModal');
+        } else {
+          alert("Incorrect PIN. Default is 1234.");
+        }
+      }
+
+      toggleRetro() {
+        document.body.classList.toggle('retro-mode');
+        this.sound.playCorrect();
+      }
+
+      toggleMute() {
+        this.sound.muted = !this.sound.muted;
+        document.getElementById('muteBtn').textContent = this.sound.muted ? '🔇' : '🔊';
+      }
+
+      changeAge(val) { this.currentAge = val; }
+      changeDiff(val) { this.currentDiff = val; }
+
+      startMode(mode) {
+        this.activeMode = mode;
+        document.getElementById('modeTitle').textContent = mode.toUpperCase() + " QUEST";
+        this.navigate('gameplay');
+        this.loadNextWord();
+      }
+
+      loadNextWord() {
+        const list = WORD_BANK[this.currentAge] || WORD_BANK['3-5'];
+        this.activeWordObj = list[Math.floor(Math.random() * list.length)];
+        this.charIndex = 0;
+
+        document.getElementById('currentEmoji').textContent = this.activeWordObj.emoji;
+        document.getElementById('wordHint').textContent = `"${this.activeWordObj.hint}"`;
+
+        const slotsWrap = document.getElementById('wordSlotsWrap');
+        slotsWrap.innerHTML = '';
+        for (let i = 0; i < this.activeWordObj.word.length; i++) {
+          const s = document.createElement('div');
+          s.className = 'slot';
+          if (i === 0) s.classList.add('active');
+          s.textContent = (this.currentDiff === 'beginner') ? this.activeWordObj.word[i] : '?';
+          slotsWrap.appendChild(s);
+        }
+        this.updateKeyHighlight();
+      }
+
+      buildKeyboard() {
+        const rows = [
+          ['Q','W','E','R','T','Y','U','I','O','P'],
+          ['A','S','D','F','G','H','J','K','L'],
+          ['Z','X','C','V','B','N','M']
+        ];
+        const kb = document.getElementById('virtualKeyboard');
+        kb.innerHTML = '';
+
+        rows.forEach(r => {
+          const rowDiv = document.createElement('div');
+          rowDiv.className = 'kb-row';
+          r.forEach(k => {
+            const btn = document.createElement('div');
+            btn.className = 'key-cap';
+            btn.id = `key_${k}`;
+            btn.textContent = k;
+            btn.onclick = () => this.handleKey(k);
+            rowDiv.appendChild(btn);
+          });
+          kb.appendChild(rowDiv);
+        });
+
+        // Spacebar Row
+        const spRow = document.createElement('div');
+        spRow.className = 'kb-row';
+        const spBtn = document.createElement('div');
+        spBtn.className = 'key-cap space-bar';
+        spBtn.id = 'key_SPACE';
+        spBtn.textContent = 'SPACE';
+        spBtn.onclick = () => this.handleKey(' ');
+        spRow.appendChild(spBtn);
+        kb.appendChild(spRow);
+      }
+
+      updateKeyHighlight() {
+        document.querySelectorAll('.key-cap').forEach(k => k.classList.remove('highlight'));
+        if (!this.activeWordObj) return;
+
+        if (this.currentDiff === 'beginner') {
+          const next = this.activeWordObj.word[this.charIndex];
+          if (next) {
+            const id = next === ' ' ? 'key_SPACE' : `key_${next}`;
+            const el = document.getElementById(id);
+            if (el) el.classList.add('highlight');
+          }
+        }
+      }
+
+      handleKey(k) {
+        if (!this.activeWordObj) return;
+        const expected = this.activeWordObj.word[this.charIndex];
+        const slots = document.querySelectorAll('.slot');
+
+        if (k === expected) {
+          this.sound.playCorrect();
+          slots[this.charIndex].className = 'slot correct';
+          slots[this.charIndex].textContent = expected;
+          this.charIndex++;
+          this.streak++;
+          this.tokens += 2;
+          this.wordsTypedToday++;
+          this.updateStats();
+
+          if (this.charIndex >= this.activeWordObj.word.length) {
+            this.sound.playFanfare();
+            this.triggerConfetti();
+            setTimeout(() => this.loadNextWord(), 800);
+          } else {
+            slots[this.charIndex].className = 'slot active';
+            this.updateKeyHighlight();
+          }
+        } else {
+          this.streak = 0;
+          if (this.currentDiff !== 'beginner') this.sound.playMistake();
+          this.updateStats();
+          if (slots[this.charIndex]) {
+            slots[this.charIndex].classList.add('wrong');
+            setTimeout(() => slots[this.charIndex]?.classList.remove('wrong'), 400);
+          }
+        }
+      }
+
+      speakWord() {
+        if (!this.activeWordObj || !('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(this.activeWordObj.word);
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+
+      triggerPetHelper() {
+        if (!this.activeWordObj) return;
+        document.getElementById('petMnemonicText').textContent = `"${this.activeWordObj.mnemonic}"`;
+        this.openModal('petHelpModal');
+        this.speakWord();
+      }
+
+      updateStats() {
+        document.getElementById('headerTokens').textContent = this.tokens;
+        document.getElementById('headerStreak').textContent = this.streak;
+        document.getElementById('headerLevel').textContent = this.level;
+        document.getElementById('goalsWordCount').textContent = `${this.wordsTypedToday} / 25`;
+
+        localStorage.setItem('jg_tokens', this.tokens);
+        localStorage.setItem('jg_level', this.level);
+        localStorage.setItem('jg_words_today', this.wordsTypedToday);
+      }
+
+      triggerConfetti() {
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let p = Array.from({length: 40}, () => ({
+          x: canvas.width / 2, y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 12, vy: (Math.random() - 0.7) * 14,
+          color: `hsl(${Math.random()*360}, 100%, 55%)`, size: Math.random()*6 + 4
+        }));
+        const anim = () => {
+          ctx.clearRect(0,0,canvas.width,canvas.height);
+          p.forEach(pt => {
+            pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.25;
+            ctx.fillStyle = pt.color;
+            ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
+          });
+          if (p[0].y < canvas.height + 20) requestAnimationFrame(anim);
+        };
+        anim();
+      }
+    }
+
+    const app = new GameEngine();
+    window.onload = () => app.init();
+  </script>
+</body>
+</html>
