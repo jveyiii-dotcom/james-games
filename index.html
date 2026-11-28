@@ -1,800 +1,499 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>James' Games'</title>
-  <style>
-    /* =====================================================================
-       JAMES' GAMES' - DESIGN SYSTEM & THEMES
-       ===================================================================== */
-    :root {
-      --bg-dark: #0b071e;
-      --panel-bg: rgba(23, 17, 49, 0.88);
-      --panel-border: rgba(255, 255, 255, 0.12);
-      --primary: #4e54c8;
-      --primary-neon: #8f94fb;
-      --secondary: #fb8500;
-      --secondary-neon: #ffb703;
-      --accent: #f72585;
-      --success: #4cc9f0;
-      --success-dark: #06d6a0;
-      --danger: #ff4757;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border-radius: 20px;
-      --font-family: 'Comic Sans MS', 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif;
-    }
-
-    body.retro-mode {
-      --bg-dark: #02010a;
-      --panel-bg: rgba(5, 5, 20, 0.95);
-      --text: #39ff14;
-      --text-muted: #00e5ff;
-      --primary: #ff007f;
-      --primary-neon: #ff00ff;
-      --success-dark: #39ff14;
-      --font-family: 'Courier New', monospace;
-    }
-
-    body.dyslexia-font {
-      --font-family: 'Arial', 'Verdana', sans-serif !important;
-      letter-spacing: 0.14em !important;
-      line-height: 1.8 !important;
-    }
-
-    body.high-contrast {
-      --bg-dark: #000000;
-      --panel-bg: #111111;
-      --text: #ffffff;
-      --text-muted: #eeeeee;
-      --primary-neon: #0000ff;
-      --secondary-neon: #ffff00;
-      --success-dark: #00ff00;
-      --panel-border: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: var(--font-family);
-      background: var(--bg-dark);
-      background-image: radial-gradient(circle at top right, #1d1540, var(--bg-dark));
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      transition: all 0.3s ease;
-    }
-
-    header {
-      background: rgba(11, 7, 30, 0.92);
-      border-bottom: 1px solid var(--panel-border);
-      padding: 12px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      backdrop-filter: blur(10px);
-    }
-
-    .brand-title {
-      font-size: 1.8rem;
-      font-weight: 900;
-      color: var(--text);
-      text-shadow: 0 0 10px rgba(143, 148, 251, 0.5);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-stats {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .stat-badge {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--panel-border);
-      padding: 6px 14px;
-      border-radius: 50px;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
-    }
-
-    .btn {
-      font-family: inherit;
-      border: none;
-      cursor: pointer;
-      font-weight: bold;
-      padding: 10px 18px;
-      border-radius: 50px;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: #fff;
-    }
-
-    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-neon)); }
-    .btn-secondary { background: linear-gradient(135deg, var(--secondary), var(--secondary-neon)); color: #210; }
-    .btn-accent { background: var(--accent); }
-    .btn-outline { background: transparent; border: 2px solid var(--panel-border); color: var(--text); }
-    .btn-outline:hover { background: rgba(255,255,255,0.08); }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(255, 255, 255, 0.12); }
-
-    main {
-      flex: 1;
-      padding: 24px;
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .trial-banner {
-      background: linear-gradient(90deg, #ff7b00, #ffae00);
-      border-radius: 12px;
-      padding: 10px 16px;
-      text-align: center;
-      font-weight: bold;
-      color: #1e1100;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 15px rgba(253, 120, 0, 0.25);
-    }
-
-    .card {
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: var(--border-radius);
-      padding: 24px;
-      position: relative;
-    }
-
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 20px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 850px) {
-      .dashboard-grid { grid-template-columns: 1fr; }
-    }
-
-    .profile-banner {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .mascot-display {
-      width: 130px;
-      height: 130px;
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: 50%;
-      border: 2px dashed rgba(255, 255, 255, 0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .game-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    .game-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--panel-border);
-      border-radius: 16px;
-      padding: 20px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .game-card:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: var(--primary-neon);
-      transform: scale(1.02);
-    }
-
-    .letters-container {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin: 25px 0;
-      flex-wrap: wrap;
-    }
-
-    .slot {
-      min-width: 54px;
-      height: 72px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 2px solid var(--panel-border);
-      border-radius: 14px;
-      font-size: 2.2rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      transition: all 0.2s;
-    }
-
-    .slot.active {
-      border-color: var(--primary-neon);
-      box-shadow: 0 0 16px var(--primary-neon);
-      color: #fff;
-    }
-
-    .slot.correct {
-      background: rgba(6, 214, 160, 0.15);
-      border-color: var(--success-dark);
-      color: var(--success-dark);
-    }
-
-    .slot.wrong {
-      background: rgba(255, 71, 87, 0.15);
-      border-color: var(--danger);
-      color: var(--danger);
-      animation: wiggle 0.4s ease;
-    }
-
-    @keyframes wiggle {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      75% { transform: translateX(8px); }
-    }
-
-    .keyboard-box {
-      background: rgba(11, 7, 30, 0.95);
-      border-radius: var(--border-radius);
-      padding: 16px;
-      border: 1px solid var(--panel-border);
-      margin-top: 20px;
-    }
-
-    .kb-row {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .key-cap {
-      min-width: 42px;
-      height: 48px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--panel-border);
-      color: var(--text);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 1.1rem;
-      cursor: pointer;
-      transition: all 0.1s;
-    }
-
-    .key-cap.highlight {
-      background: var(--secondary-neon);
-      color: #000;
-      box-shadow: 0 0 14px var(--secondary-neon);
-      transform: scale(1.06);
-    }
-
-    .key-cap.space-bar {
-      min-width: 220px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(5, 3, 15, 0.85);
-      backdrop-filter: blur(8px);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      z-index: 2000;
-    }
-
-    .modal-content {
-      background: #130d31;
-      border: 1px solid var(--panel-border);
-      border-radius: var(--border-radius);
-      padding: 30px;
-      max-width: 500px;
-      width: 90%;
-      text-align: center;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-    }
-
-    #confettiCanvas {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 10000;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120d26">
+  <meta name="description" content="A colorful, encouraging typing and spelling adventure for kids.">
+  <title>James' Games — Wonder Woods</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
-<body>
-
-  <canvas id="confettiCanvas"></canvas>
-
-  <header>
-    <div class="brand-title" onclick="app.navigate('home')">
-      <span>🧒 James' Games'</span>
-    </div>
-    <div class="nav-stats">
-      <div class="stat-badge">🪙 <span id="headerTokens">0</span></div>
-      <div class="stat-badge">⭐ Lvl <span id="headerLevel">1</span></div>
-      <div class="stat-badge">🔥 <span id="headerStreak">0</span></div>
-      <button class="btn btn-outline" onclick="app.toggleRetro()" title="Retro Mode">🕹️</button>
-      <button class="btn btn-outline" onclick="app.toggleMute()" id="muteBtn" title="Sound">🔊</button>
-      <button class="btn btn-primary" onclick="app.openModal('parentPinModal')">🔒 Parent PIN</button>
+<body data-theme="starlight">
+  <a class="skip-link" href="#mainContent">Skip to game</a>
+  <header class="topbar">
+    <button class="brand" type="button" data-view="home" aria-label="James' Games home">
+      <span class="brand-mark" aria-hidden="true">✨</span>
+      <span>James' Games</span>
+    </button>
+    <div class="topbar-right">
+      <div class="top-stats" aria-label="Player progress">
+        <span class="stat-pill">⭐ Level <span data-stat="level">1</span></span>
+        <span class="stat-pill">🪙 <span data-stat="tokens">0</span></span>
+        <span class="stat-pill">🔥 <span data-stat="streak">0</span></span>
+      </div>
+      <nav class="nav-actions" aria-label="Main navigation">
+        <button class="button button-quiet" type="button" data-view="home" aria-current="page">🏡 Play</button>
+        <button class="button button-quiet" type="button" data-view="dashboard">📈 My Dashboard</button>
+        <button class="button button-quiet" type="button" data-view="family">⚙️ Family</button>
+      </nav>
+      <button class="button" id="retroButton" type="button" data-action="toggle-retro" aria-pressed="false">🕹️ Retro</button>
+      <button class="button" id="soundButton" type="button" data-action="toggle-sound" aria-pressed="true">🔊 Sound</button>
     </div>
   </header>
 
-  <main>
-    <div class="trial-banner" id="trialBanner">
-      🎉 Free Trial active! Until Dec 1, 2026 — <span id="trialDays">365</span> days left
-    </div>
+  <main id="mainContent">
+    <section id="homeView" data-screen aria-labelledby="welcomeHeading">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Version 4 · Your next adventure starts here</p>
+          <h1 id="welcomeHeading">Ready for your next big adventure, James?</h1>
+          <p class="muted">Practice spelling, discover new words, and explore the Wonder Woods with a companion who cheers you on.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-mode="adventure">🚀 Start the adventure</button>
+            <button class="button" type="button" data-view="family">🎨 Make it yours</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Your adventure companion">
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <div class="avatar-stage" data-avatar-art></div>
+          <span class="companion-name" data-avatar-name>Pip the Fox</span>
+        </div>
+      </div>
 
-    <!-- HOME SCREEN -->
-    <section id="homeView" class="view-panel">
       <div class="dashboard-grid">
-        <div class="card">
-          <div class="profile-banner">
-            <div class="mascot-display" id="mascotSvgWrap"></div>
-            <div>
-              <h2 id="welcomeUserHeader">Hi, James! 👋</h2>
-              <p style="color: var(--text-muted); margin: 6px 0 14px 0;">Your joyful typing and spelling adventure awaits.</p>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <select id="ageSelector" class="btn btn-outline" onchange="app.changeAge(this.value)">
-                  <option value="3-5">Ages 3–5 (Toddler Phonics)</option>
-                  <option value="6-8">Ages 6–8 (Primary Explorer)</option>
-                  <option value="9-12">Ages 9–12 (Word Master)</option>
-                </select>
-                <select id="diffSelector" class="btn btn-outline" onchange="app.changeDiff(this.value)">
-                  <option value="beginner">Beginner Mode (No Timer)</option>
-                  <option value="medium">Medium Mode (Streaks)</option>
-                  <option value="expert">Expert Mode (Strict)</option>
-                </select>
-              </div>
+        <article class="panel profile-panel">
+          <div class="profile-avatar" data-avatar-art aria-hidden="true"></div>
+          <div class="profile-copy">
+            <p class="eyebrow">Adventure team</p>
+            <h2><span data-avatar-name>Pip the Fox</span> is your buddy</h2>
+            <p class="muted">Tap your buddy any time for a hint, a word read aloud, or a little encouragement.</p>
+            <div class="profile-settings">
+              <span class="stat-pill">🗺️ <span id="homeAgeLabel">Ages 3–5</span></span>
+              <span class="stat-pill">🎯 <span id="homeDifficultyLabel">Beginner</span></span>
+              <button class="button button-quiet" type="button" data-view="family">Edit profile</button>
             </div>
           </div>
-        </div>
-
-        <div class="card" style="display: flex; flex-direction: column; justify-content: center; text-align: center;">
-          <h3>Words Today</h3>
-          <h1 style="font-size: 3rem; color: var(--success-dark); margin: 8px 0;" id="goalsWordCount">0 / 25</h1>
-          <p style="color: var(--text-muted);">Reach 25 words to unlock bonus tokens!</p>
-        </div>
-      </div>
-
-      <h2 style="margin-bottom: 12px;">Choose a Game Mode:</h2>
-      <div class="game-grid">
-        <div class="game-card" onclick="app.startMode('adventure')">
-          <h3>🚀 Adventure Mode</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">Advance along story paths by typing words.</p>
-        </div>
-        <div class="game-card" onclick="app.startMode('complete')">
-          <h3>🧩 Complete the Word</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">Identify and type the missing letter.</p>
-        </div>
-        <div class="game-card" onclick="app.startMode('beat')">
-          <h3>🎵 Type on the Beat</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">Type in rhythm with synthesizer audio beats.</p>
-        </div>
-        <div class="game-card" onclick="app.startMode('marathon')">
-          <h3>⏱️ 5-Minute Marathon</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">Type as many correct words as you can.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- GAMEPLAY SCREEN -->
-    <section id="gameplayView" class="view-panel" style="display: none;">
-      <div class="card" style="text-align: center;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <h3 id="modeTitle">Adventure Quest</h3>
-          <div style="display: flex; gap: 8px;">
-            <button class="btn btn-outline" onclick="app.speakWord()">🔊 Hear</button>
-            <button class="btn btn-outline" onclick="app.triggerPetHelper()">🐾 Pet Help</button>
-            <button class="btn btn-outline" onclick="app.navigate('home')">Exit</button>
+        </article>
+        <article class="panel goal-panel" aria-labelledby="dailyGoalHeading">
+          <div class="goal-ring" id="goalRing" role="img" aria-label="Daily word goal progress">
+            <div class="goal-ring-inner">
+              <span class="goal-count" id="goalCount">0/25</span>
+              <span class="goal-caption">words today</span>
+            </div>
           </div>
+          <div class="goal-copy">
+            <p class="eyebrow">Little steps add up</p>
+            <h3 id="dailyGoalHeading">Daily word goal</h3>
+            <p class="muted" id="goalMessage">25 words until your daily goal.</p>
+            <div class="progress-track" role="progressbar" aria-label="Daily word goal" aria-valuemin="0" aria-valuemax="25">
+              <div class="progress-fill" id="goalFill"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Choose your quest</p>
+          <h2>Four ways to play</h2>
         </div>
+        <p class="muted">Every game practices real words. Choose a relaxed round, a story, a rhythm, or a race against the clock.</p>
+      </div>
+      <div class="mode-grid">
+        <button class="mode-card" type="button" data-mode="adventure" style="--mode-color:#b69cff">
+          <span class="mode-icon" aria-hidden="true">🌲</span>
+          <h3>Wonder Woods</h3>
+          <p>Follow a five-step story, learn words, and find the garden treasure.</p>
+          <span class="mode-tag">Story quest · 5 words</span>
+        </button>
+        <button class="mode-card" type="button" data-mode="complete" style="--mode-color:#75e0bd">
+          <span class="mode-icon" aria-hidden="true">🧩</span>
+          <h3>Word Builder</h3>
+          <p>Look at the picture and fill the one letter missing from each word.</p>
+          <span class="mode-tag">Missing-letter puzzle</span>
+        </button>
+        <button class="mode-card" type="button" data-mode="beat" style="--mode-color:#ffbf69">
+          <span class="mode-icon" aria-hidden="true">🎵</span>
+          <h3>Rhythm Keys</h3>
+          <p>Listen to the steady beat and type each next letter in time.</p>
+          <span class="mode-tag">100 beats per minute</span>
+        </button>
+        <button class="mode-card" type="button" data-mode="marathon" style="--mode-color:#ff8190">
+          <span class="mode-icon" aria-hidden="true">⏱️</span>
+          <h3>Word Dash</h3>
+          <p>Build as many words as you can before five minutes are up.</p>
+          <span class="mode-tag">Five-minute challenge</span>
+        </button>
+      </div>
 
-        <div style="font-size: 5rem; line-height: 1; margin: 10px 0;" id="currentEmoji">🐱</div>
-        <div class="letters-container" id="wordSlotsWrap"></div>
-        <div id="wordHint" style="font-style: italic; color: var(--text-muted); margin-bottom: 20px;"></div>
+      <div class="below-grid">
+        <article class="panel">
+          <p class="eyebrow">Your growing word garden</p>
+          <h2>Progress blooms with practice</h2>
+          <div class="mini-stat-row">
+            <div class="mini-stat"><strong data-stat="totalWords">0</strong><span>words learned</span></div>
+            <div class="mini-stat"><strong data-stat="bestStreak">0</strong><span>best word streak</span></div>
+            <div class="mini-stat"><strong data-stat="level">1</strong><span>adventure level</span></div>
+          </div>
+          <div class="progress-track" style="margin-top:1rem" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" id="xpProgress"></div>
+          </div>
+          <p class="muted" id="xpCaption" style="margin:0.45rem 0 0;font-size:0.78rem">0 / 100 XP to level 2</p>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">A little celebration</p>
+          <h2>Adventure badges</h2>
+          <p class="muted">Every milestone is a reason to feel proud.</p>
+          <div class="achievement-list" id="achievementList" aria-live="polite"></div>
+        </article>
+      </div>
+      <p class="page-footer">Progress stays in this browser on this device. No account or personal data is sent anywhere.</p>
+    </section>
 
-        <div class="keyboard-box" id="virtualKeyboard"></div>
+    <section id="dashboardView" data-screen class="view-hidden" aria-labelledby="dashboardHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Every keystroke is a little step</p>
+          <h1 id="dashboardHeading">My Mission Control</h1>
+          <p class="muted">Practice, watch your live typing, and see how your skills grow. Your reports stay on this device.</p>
+        </div>
+        <button class="button button-primary" type="button" data-mode="adventure">🚀 Play now</button>
+      </div>
+      <div class="typing-metrics" aria-label="Typing progress">
+        <article class="panel typing-metric"><strong id="metricAverageWpm">0</strong><span>Average WPM</span><small>best <span id="metricBestWpm">0</span></small></article>
+        <article class="panel typing-metric"><strong id="metricAccuracy">—</strong><span>Accuracy</span><small>across saved rounds</small></article>
+        <article class="panel typing-metric"><strong id="metricWords">0</strong><span>Words practiced</span><small>all-time total</small></article>
+        <article class="panel typing-metric"><strong id="metricMinutes">0m</strong><span>Practice time</span><small>saved rounds</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel practice-pad" aria-labelledby="practiceHeading">
+          <p class="eyebrow">Live practice pad</p>
+          <h2 id="practiceHeading">Type it your way</h2>
+          <label for="practiceType">Practice format</label>
+          <select id="practiceType">
+            <option value="word">Words</option>
+            <option value="sentence">Sentences</option>
+          </select>
+          <p class="practice-target" id="practicePrompt" aria-live="polite"></p>
+          <label class="sr-only" for="practiceInput">Type the practice text shown above</label>
+          <input id="practiceInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Click here and type…">
+          <div class="practice-live" aria-live="polite">
+            <div><strong id="practiceWpm">0</strong><span>Live WPM</span></div>
+            <div><strong id="practiceAccuracy">100%</strong><span>Live accuracy</span></div>
+            <div><strong id="practiceProgress">0 / 0</strong><span>Characters</span></div>
+          </div>
+          <p class="mode-message" id="practiceMessage" role="status">Start typing to see your live gauges move. Press Enter when you're done.</p>
+        </article>
+        <article class="panel growth-panel">
+          <p class="eyebrow">Your recent rounds</p>
+          <h2>Growth chart</h2>
+          <svg id="growthChart" class="growth-chart" viewBox="0 0 640 230" role="img" aria-label="Typing speed and accuracy for recent rounds">
+            <text x="320" y="115" text-anchor="middle">Finish a practice round to start your chart.</text>
+          </svg>
+          <p class="muted chart-legend"><span>Blue: words per minute</span><span>Pink dashed: accuracy</span><span>Last 30 rounds</span></p>
+        </article>
+      </div>
+      <article class="panel challenge-setup" aria-labelledby="arenaHeading">
+        <div>
+          <p class="eyebrow">Family Arena · local pass-and-play</p>
+          <h2 id="arenaHeading">Challenge a friend</h2>
+          <p class="muted">Take turns racing words on this device. The round is timed, both players see the live score, and there is no chat or online connection.</p>
+        </div>
+        <div class="challenge-players">
+          <div class="field"><label for="challengePlayerOne">Player one</label><input id="challengePlayerOne" maxlength="18" autocomplete="off" value="Player 1"></div>
+          <div class="field"><label for="challengePlayerTwo">Player two</label><input id="challengePlayerTwo" maxlength="18" autocomplete="off" value="Player 2"></div>
+          <button class="button button-primary" type="button" data-action="challenge-start">⚔️ Start 60-second duel</button>
+        </div>
+        <p class="arena-record" id="arenaRecord">Friendly matches played: 0 · Wins: 0</p>
+      </article>
+      <article class="panel heatmap-panel">
+        <p class="eyebrow">Personalized practice</p>
+        <h2>Problem-letter heat map</h2>
+        <p class="muted">Letters you miss more often glow brighter. This is a practice guide, not a grade.</p>
+        <div class="letter-heatmap" id="letterHeatmap" role="group" aria-label="Letter accuracy heat map"></div>
+        <p class="muted" id="heatmapSummary">Type a few rounds to discover which letters deserve extra practice.</p>
+      </article>
+      <div class="below-grid">
+        <article class="panel">
+          <p class="eyebrow">Your trophies</p>
+          <h2>Milestones worth celebrating</h2>
+          <div class="achievement-list" id="dashboardAchievements" aria-live="polite"></div>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">Your adventure map</p>
+          <h2>Wonder Woods trail</h2>
+          <ol class="path-list map-progress" id="dashboardMap"></ol>
+        </article>
       </div>
     </section>
 
-    <!-- PARENT PIN MODAL -->
-    <div class="modal-backdrop" id="parentPinModal">
-      <div class="modal-content">
-        <h3>🔒 Parent Security PIN</h3>
-        <p style="color: var(--text-muted); margin: 8px 0 16px 0;">Default PIN is 1234</p>
-        <input type="password" id="pinInput" maxlength="6" style="font-size: 2rem; text-align: center; width: 160px; background: rgba(0,0,0,0.3); color: #fff; border: 1px solid var(--panel-border); border-radius: 12px; padding: 6px; margin-bottom: 16px;">
-        <div style="display: flex; gap: 10px; justify-content: center;">
-          <button class="btn btn-primary" onclick="app.checkParentPin()">Submit</button>
-          <button class="btn btn-outline" onclick="app.closeModal('parentPinModal')">Cancel</button>
-        </div>
-      </div>
-    </div>
+    <section id="gameView" data-screen class="view-hidden" aria-labelledby="modeTitle">
+      <div class="game-layout">
+        <article class="panel game-board">
+          <div class="game-toolbar">
+            <div>
+              <p class="eyebrow" id="gameModeLabel">STORY QUEST</p>
+              <h1 id="modeTitle">Wonder Woods Adventure</h1>
+            </div>
+            <div class="toolbar-actions">
+              <button class="button" type="button" data-action="hint">💡 Hint</button>
+              <button class="button" type="button" data-action="speak">🔊 Hear word</button>
+              <button class="button button-quiet" type="button" data-action="exit-game">✕ Exit</button>
+            </div>
+          </div>
+          <div class="game-info" aria-label="Round progress">
+            <span class="stat-pill">📝 Words <span id="sessionWords">0</span></span>
+            <span class="stat-pill">🔥 Streak <span id="sessionStreak">0</span></span>
+            <span class="stat-pill">⌨️ <span id="roundWpm">0</span> WPM · <span id="roundAccuracy">100%</span></span>
+            <span class="stat-pill" id="livesLabel">❤️ ♥♥♥</span>
+          </div>
+          <div class="scene">
+            <p class="scene-emoji" id="wordEmoji" aria-hidden="true">🐱</p>
+          </div>
+          <p class="word-hint" id="wordHint">Look at the picture and build the word.</p>
+          <div class="word-slots" id="wordSlots" aria-label="Word letters"></div>
+          <p class="mode-message" id="gameMessage" role="status" aria-live="polite"></p>
+          <div class="mode-meter view-hidden" id="wordTimerPanel">
+            <div class="mode-meter-top"><span>Word timer</span><strong id="wordTimerLabel">15s left</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="wordTimerFill"></div></div>
+          </div>
+          <div class="mode-meter view-hidden" id="marathonPanel">
+            <div class="mode-meter-top"><span>Time left</span><strong id="marathonClock">05:00</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="marathonFill" style="width:100%"></div></div>
+          </div>
+          <div class="keyboard-box" aria-label="On-screen keyboard">
+            <div class="keyboard-row">
+              <button class="key-button" data-key="Q" type="button" aria-label="Q">Q</button>
+              <button class="key-button" data-key="W" type="button" aria-label="W">W</button>
+              <button class="key-button" data-key="E" type="button" aria-label="E">E</button>
+              <button class="key-button" data-key="R" type="button" aria-label="R">R</button>
+              <button class="key-button" data-key="T" type="button" aria-label="T">T</button>
+              <button class="key-button" data-key="Y" type="button" aria-label="Y">Y</button>
+              <button class="key-button" data-key="U" type="button" aria-label="U">U</button>
+              <button class="key-button" data-key="I" type="button" aria-label="I">I</button>
+              <button class="key-button" data-key="O" type="button" aria-label="O">O</button>
+              <button class="key-button" data-key="P" type="button" aria-label="P">P</button>
+            </div>
+            <div class="keyboard-row">
+              <button class="key-button" data-key="A" type="button" aria-label="A">A</button>
+              <button class="key-button" data-key="S" type="button" aria-label="S">S</button>
+              <button class="key-button" data-key="D" type="button" aria-label="D">D</button>
+              <button class="key-button" data-key="F" type="button" aria-label="F">F</button>
+              <button class="key-button" data-key="G" type="button" aria-label="G">G</button>
+              <button class="key-button" data-key="H" type="button" aria-label="H">H</button>
+              <button class="key-button" data-key="J" type="button" aria-label="J">J</button>
+              <button class="key-button" data-key="K" type="button" aria-label="K">K</button>
+              <button class="key-button" data-key="L" type="button" aria-label="L">L</button>
+            </div>
+            <div class="keyboard-row">
+              <button class="key-button" data-key="Z" type="button" aria-label="Z">Z</button>
+              <button class="key-button" data-key="X" type="button" aria-label="X">X</button>
+              <button class="key-button" data-key="C" type="button" aria-label="C">C</button>
+              <button class="key-button" data-key="V" type="button" aria-label="V">V</button>
+              <button class="key-button" data-key="B" type="button" aria-label="B">B</button>
+              <button class="key-button" data-key="N" type="button" aria-label="N">N</button>
+              <button class="key-button" data-key="M" type="button" aria-label="M">M</button>
+            </div>
+            <div class="keyboard-row">
+              <button class="key-button space-key" data-key="SPACE" type="button" aria-label="Space">SPACE</button>
+            </div>
+          </div>
+        </article>
 
-    <!-- PET HELPER MODAL -->
-    <div class="modal-backdrop" id="petHelpModal">
-      <div class="modal-content">
-        <div style="font-size: 3.5rem;">🐶</div>
-        <h3 style="margin: 8px 0;">Wonder Pup is Here!</h3>
-        <p id="petMnemonicText" style="font-style: italic; color: var(--secondary-neon); margin: 12px 0; font-size: 1.1rem;"></p>
-        <button class="btn btn-primary" onclick="app.closeModal('petHelpModal')">Got It!</button>
+        <aside class="game-sidebar">
+          <article class="panel companion-card">
+            <div class="avatar-stage" data-avatar-art></div>
+            <h3><span data-avatar-name>Pip the Fox</span></h3>
+            <p class="muted" id="buddyGameMessage">Your buddy is cheering you on!</p>
+            <button class="button button-primary" type="button" data-action="companion">🐾 Ask for help</button>
+          </article>
+          <article class="panel view-hidden" id="pathPanel">
+            <p class="eyebrow">The story trail</p>
+            <h3>Wonder Woods</h3>
+            <ol class="path-list" id="adventurePath"></ol>
+          </article>
+          <article class="panel">
+            <p class="eyebrow">Your settings</p>
+            <h3>Made for you</h3>
+            <p class="muted" style="margin-bottom:0"><span id="gameAgeLabel">Ages 3–5</span><br><span id="gameDifficultyLabel">Beginner</span> · Take your time and enjoy the words.</p>
+            <button class="button button-quiet" style="margin-top:0.7rem" type="button" data-view="family">Change settings</button>
+          </article>
+        </aside>
       </div>
-    </div>
+      <article class="panel challenge-scoreboard view-hidden" id="challengePanel" aria-live="polite">
+        <div><p class="eyebrow">Family Arena</p><h2>Pass-and-play typing duel</h2></div>
+        <strong class="challenge-clock" id="challengeClock">01:00</strong>
+        <div class="challenge-score" id="challengeScore"></div>
+        <p class="muted">Players take turns completing words. Cheer for each other and keep the keyboard kind!</p>
+      </article>
+    </section>
+
+    <section id="familyView" data-screen class="view-hidden" aria-labelledby="familyHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A little grown-up corner</p>
+          <h1 id="familyHeading">Family &amp; settings</h1>
+        </div>
+        <button class="button button-quiet" type="button" data-view="home">← Back to play</button>
+      </div>
+      <div class="family-grid">
+        <article class="panel">
+          <p class="eyebrow">Player profile</p>
+          <h2>Make this adventure yours</h2>
+          <div class="settings-grid">
+            <div class="field">
+              <label for="playerName">Player name</label>
+              <input id="playerName" data-setting="name" maxlength="20" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="playerAge">Word level</label>
+              <select id="playerAge" data-setting="age">
+                <option value="3-5">Ages 3–5 · First words</option>
+                <option value="6-8">Ages 6–8 · Explorer words</option>
+                <option value="9-12">Ages 9–12 · Word master</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="difficulty">Game difficulty</label>
+              <select id="difficulty" data-setting="difficulty">
+                <option value="beginner">Beginner · Hints, no timer</option>
+                <option value="medium">Explorer · 15-second word timer</option>
+                <option value="expert">Challenge · 8 seconds, three hearts</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="theme">Adventure world</label>
+              <select id="theme" data-setting="theme">
+                <option value="starlight">Starlight Woods</option>
+                <option value="sunshine">Sunshine Garden</option>
+                <option value="ocean">Ocean Quest</option>
+              </select>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <p class="eyebrow">Choose a buddy</p>
+          <h2>Your adventure companion</h2>
+          <p class="muted">Your buddy follows you through the game, reacts to your wins, and can offer hints.</p>
+          <div class="avatar-choices" role="group" aria-label="Choose an adventure companion">
+            <button class="avatar-choice" type="button" data-avatar="fox" data-avatar-choice="fox" aria-pressed="true">
+              <svg class="avatar-art" viewBox="0 0 100 112" aria-hidden="true"><circle cx="50" cy="58" r="29" fill="#f29b55"/><path d="M26 48 17 18l25 16M74 48l9-29-25 16" fill="#f29b55" stroke="#a95c55" stroke-width="3"/><circle cx="41" cy="56" r="3" fill="#352a40"/><circle cx="59" cy="56" r="3" fill="#352a40"/></svg>
+              <span>Pip the Fox</span>
+            </button>
+            <button class="avatar-choice" type="button" data-avatar="robot" data-avatar-choice="robot" aria-pressed="false">
+              <svg class="avatar-art" viewBox="0 0 100 112" aria-hidden="true"><path d="M30 43V26m40 17V26" stroke="#d7e7ff" stroke-width="5"/><rect x="25" y="38" width="50" height="43" rx="15" fill="#62d1d1"/><rect x="35" y="50" width="30" height="19" rx="7" fill="#d9f3f5"/><circle cx="44" cy="58" r="3" fill="#4b63a6"/><circle cx="56" cy="58" r="3" fill="#4b63a6"/></svg>
+              <span>Bleep the Bot</span>
+            </button>
+            <button class="avatar-choice" type="button" data-avatar="dragon" data-avatar-choice="dragon" aria-pressed="false">
+              <svg class="avatar-art" viewBox="0 0 100 112" aria-hidden="true"><path d="M26 48 15 23l24 14M74 48l11-25-24 14" fill="#83d476"/><ellipse cx="50" cy="58" rx="25" ry="27" fill="#92d887"/><circle cx="41" cy="56" r="3" fill="#352a40"/><circle cx="59" cy="56" r="3" fill="#352a40"/></svg>
+              <span>Ember the Dragon</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <p class="eyebrow">Comfort &amp; access</p>
+          <h2>Play your way</h2>
+          <div class="toggle-list">
+            <label class="toggle-row"><span>High contrast colors</span><input type="checkbox" data-setting="highContrast"></label>
+            <label class="toggle-row"><span>Reading-friendly font</span><input type="checkbox" data-setting="dyslexiaFont"></label>
+            <label class="toggle-row"><span>Larger text</span><input type="checkbox" data-setting="largeText"></label>
+            <label class="toggle-row"><span>Reduce animation</span><input type="checkbox" data-setting="reducedMotion"></label>
+            <label class="toggle-row"><span>Sound effects</span><input type="checkbox" data-setting="sound"></label>
+          </div>
+        </article>
+
+        <article class="panel">
+          <p class="eyebrow">A growing word garden</p>
+          <h2><span id="familyName">James</span>'s progress</h2>
+          <div class="mini-stat-row">
+            <div class="mini-stat"><strong data-stat="totalWords">0</strong><span>total words</span></div>
+            <div class="mini-stat"><strong data-stat="todayWords">0</strong><span>today</span></div>
+            <div class="mini-stat"><strong id="familyBestMarathon">0</strong><span>best word dash</span></div>
+          </div>
+          <p class="muted" style="margin-top:1rem">Badges earned: <strong id="familyAchievements">0</strong></p>
+          <p class="family-note">Progress and preferences stay in this browser on this device. There is no account, cloud sync, or data sharing.</p>
+        </article>
+
+        <article class="panel family-panel">
+          <p class="eyebrow">Parent controls</p>
+          <h2>PIN &amp; local progress</h2>
+          <p class="family-note">This local PIN only helps prevent accidental access to family settings. It is not secure authentication; game data is stored in this browser and is not encrypted. The initial PIN is 1234.</p>
+          <div class="settings-grid" style="margin-top:1rem">
+            <div class="field">
+              <label for="currentPin">Current PIN</label>
+              <input id="currentPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">
+            </div>
+            <div class="field">
+              <label for="newPin">New PIN (4–6 digits)</label>
+              <input id="newPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="button-row" style="margin-top:1rem">
+            <button class="button" type="button" data-action="change-pin">Change PIN</button>
+            <button class="button button-danger" type="button" data-action="reset-progress">Reset this device's progress</button>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <script>
-    /* =====================================================================
-       WORD BANK & PHONICS ENGINE
-       ===================================================================== */
-    const WORD_BANK = {
-      '3-5': [
-        { word: "CAT", hint: "A friendly pet that meows.", emoji: "🐱", mnemonic: "C-A-T: Cute And Tiny!" },
-        { word: "DOG", hint: "A playful pet that barks.", emoji: "🐶", mnemonic: "D-O-G: Dogs Often Growl!" },
-        { word: "SUN", hint: "Bright star warming the earth.", emoji: "☀️", mnemonic: "S-U-N: Shining Up Natural!" },
-        { word: "HAT", hint: "You wear this on your head.", emoji: "🎩", mnemonic: "H-A-T: Hats Always Tip!" },
-        { word: "PIG", hint: "A cheerful pink farm animal.", emoji: "🐷", mnemonic: "P-I-G: Playful In Grass!" }
-      ],
-      '6-8': [
-        { word: "FROG", hint: "A green jumper near the pond.", emoji: "🐸", mnemonic: "F-R-O-G: Fast River Omnivore Green!" },
-        { word: "STAR", hint: "Glowing point in the night sky.", emoji: "⭐", mnemonic: "S-T-A-R: Shining Together Above Radiant!" },
-        { word: "CAKE", hint: "Sweet birthday baked treat.", emoji: "🎂", mnemonic: "C-A-K-E: Delicious celebration dessert!" },
-        { word: "RAINBOW", hint: "Colors after rain.", emoji: "🌈", mnemonic: "Rain + Bow = Rainbow!" }
-      ],
-      '9-12': [
-        { word: "SPACE", hint: "The infinite cosmic expanse.", emoji: "🌌", mnemonic: "S-P-A-C-E: Stars Planets And Cosmic Energy!" },
-        { word: "ECOSYSTEM", hint: "Community of living organisms.", emoji: "🌿", mnemonic: "Eco connects nature together!" },
-        { word: "TAMAGOTCHI", hint: "90s handheld virtual pet.", emoji: "🐣", mnemonic: "Pocket pet that beeps for care!" },
-        { word: "BUSTA RHYMES", hint: "Fast-flowing lyrical 90s hip-hop icon.", emoji: "🎤", mnemonic: "Flipmode rhythm powerhouse!" }
-      ]
-    };
+  <div class="companion-dock" id="companionDock">
+    <div class="buddy-roamer" id="buddyRoamer" style="left:calc(100% - 6rem);top:calc(100% - 8rem)">
+      <div class="companion-bubble" id="companionBubble" role="status" aria-live="polite">Ready for an adventure?</div>
+      <button class="dock-avatar" type="button" data-action="buddy-menu" aria-label="Open your adventure buddy's hangout" title="Talk to your adventure buddy" data-avatar-art></button>
+      <section class="buddy-controls" id="buddyControls" aria-label="Buddy hangout" hidden>
+        <div class="buddy-controls-heading">
+          <div><p class="eyebrow">Your adventure buddy</p><strong><span data-avatar-name>Pip the Fox</span></strong></div>
+          <button class="icon-button" type="button" data-action="buddy-menu" aria-label="Close buddy hangout">×</button>
+        </div>
+        <div class="buddy-care" aria-label="Buddy care">
+          <label>Snack <span id="buddy-fed-value">5</span><span class="buddy-care-track"><span id="buddy-fed-fill"></span></span></label>
+          <label>Happy <span id="buddy-happy-value">7</span><span class="buddy-care-track"><span id="buddy-happy-fill"></span></span></label>
+          <label>Energy <span id="buddy-energy-value">8</span><span class="buddy-care-track"><span id="buddy-energy-fill"></span></span></label>
+          <label>Smarts <span id="buddy-smarts-value">0</span><span class="buddy-care-track"><span id="buddy-smarts-fill"></span></span></label>
+        </div>
+        <div class="buddy-actions">
+          <button class="button" type="button" data-action="buddy-play">🎲 Play</button>
+          <button class="button" type="button" data-action="buddy-feed">🍓 Feed</button>
+          <button class="button" type="button" data-action="buddy-rest">😴 Rest</button>
+          <button class="button" type="button" data-action="buddy-study">📚 Study</button>
+          <button class="button" type="button" data-action="buddy-joke">😄 Joke</button>
+          <button class="button" type="button" data-action="buddy-sing">🎵 Sing</button>
+          <button class="button button-primary" type="button" data-action="buddy-help">💡 Help me</button>
+        </div>
+        <div class="buddy-teach">
+          <label for="buddyLessonInput">Teach a kind phrase (stored on this device)</label>
+          <div class="inline-controls">
+            <input id="buddyLessonInput" maxlength="80" autocomplete="off" placeholder="You can do this!">
+            <button class="button button-quiet" type="button" data-action="buddy-teach">Teach</button>
+          </div>
+          <div id="buddyTeachings" class="buddy-teachings" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+  </div>
 
-    /* =====================================================================
-       VECTOR MASCOT (TODDLER JAMES - LONG BLONDE HAIR)
-       ===================================================================== */
-    function renderMascotSVG() {
-      return `
-        <svg viewBox="0 0 100 100" width="100" height="100">
-          <!-- Toddler Head -->
-          <circle cx="50" cy="52" r="34" fill="#fed7aa" />
-          <!-- Rosy Cheeks -->
-          <circle cx="36" cy="56" r="6" fill="#fca5a5" opacity="0.7" />
-          <circle cx="64" cy="56" r="6" fill="#fca5a5" opacity="0.7" />
-          <!-- Big Expressive Eyes -->
-          <circle cx="42" cy="48" r="4.5" fill="#1e293b" />
-          <circle cx="44" cy="46" r="1.5" fill="#ffffff" />
-          <circle cx="58" cy="48" r="4.5" fill="#1e293b" />
-          <circle cx="60" cy="46" r="1.5" fill="#ffffff" />
-          <!-- Cheerful Smile -->
-          <path d="M 44 60 Q 50 66 56 60" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" />
-          <!-- Long Flowing Blonde Hair -->
-          <path d="M 18 42 Q 50 16 82 42 Q 78 78 50 80 Q 22 78 18 42 Z" fill="#fde047" stroke="#eab308" stroke-width="1.5" />
-          <path d="M 28 38 Q 40 32 40 45 Q 32 42 28 38 Z" fill="#fef08a" />
-        </svg>
-      `;
-    }
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 
-    /* =====================================================================
-       WEB AUDIO SYNTHESIZER
-       ===================================================================== */
-    class WebAudioEngine {
-      constructor() {
-        this.ctx = null;
-        this.muted = false;
-      }
-      init() {
-        if (!this.ctx) {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (AudioContext) this.ctx = new AudioContext();
-        }
-        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-      }
-      playTone(freq, type = 'sine', duration = 0.12, vol = 0.2) {
-        if (this.muted) return;
-        this.init();
-        if (!this.ctx) return;
-        try {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-          gain.gain.setValueAtTime(vol, this.ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start();
-          osc.stop(this.ctx.currentTime + duration);
-        } catch(e) {}
-      }
-      playCorrect() {
-        this.playTone(523.25, 'triangle', 0.1, 0.22);
-        setTimeout(() => this.playTone(659.25, 'triangle', 0.12, 0.22), 80);
-        setTimeout(() => this.playTone(783.99, 'triangle', 0.16, 0.22), 160);
-      }
-      playMistake() {
-        this.playTone(180, 'sawtooth', 0.14, 0.18);
-      }
-      playFanfare() {
-        [440, 554.37, 659.25, 880].forEach((f, i) => {
-          setTimeout(() => this.playTone(f, 'triangle', 0.18, 0.25), i * 110);
-        });
-      }
-    }
+  <div class="modal-backdrop" id="parentPinModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="pinHeading">
+      <p class="eyebrow">Family settings</p>
+      <h2 id="pinHeading">Grown-ups, come on in</h2>
+      <p class="muted">Enter the family PIN to open the settings and progress dashboard.</p>
+      <div class="field">
+        <label for="parentPinInput">Family PIN</label>
+        <input id="parentPinInput" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">
+      </div>
+      <p class="mode-message" id="parentPinError" role="alert"></p>
+      <div class="modal-actions">
+        <button class="button button-quiet" type="button" data-action="close-pin">Not now</button>
+        <button class="button button-primary" type="button" data-action="unlock-parent">Continue</button>
+      </div>
+    </section>
+  </div>
 
-    /* =====================================================================
-       GAMEPLAY ENGINE
-       ===================================================================== */
-    class GameEngine {
-      constructor() {
-        this.sound = new WebAudioEngine();
-        this.tokens = parseInt(localStorage.getItem('jg_tokens')) || 0;
-        this.level = parseInt(localStorage.getItem('jg_level')) || 1;
-        this.streak = 0;
-        this.wordsTypedToday = parseInt(localStorage.getItem('jg_words_today')) || 0;
-        this.currentAge = '3-5';
-        this.currentDiff = 'beginner';
-        this.activeMode = 'adventure';
-        this.activeWordObj = null;
-        this.charIndex = 0;
-      }
-
-      init() {
-        document.getElementById('mascotSvgWrap').innerHTML = renderMascotSVG();
-        this.calculateTrialDays();
-        this.buildKeyboard();
-        this.updateStats();
-        this.navigate('home');
-
-        window.addEventListener('keydown', (e) => {
-          if (['INPUT', 'SELECT'].includes(e.target.tagName)) return;
-          let k = e.key.toUpperCase();
-          if (e.code === 'Space') k = ' ';
-          this.handleKey(k);
-        });
-      }
-
-      calculateTrialDays() {
-        const target = new Date('2026-12-01');
-        const now = new Date();
-        const diff = Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
-        document.getElementById('trialDays').textContent = diff;
-      }
-
-      navigate(view) {
-        document.querySelectorAll('.view-panel').forEach(v => v.style.display = 'none');
-        const target = document.getElementById(view + 'View');
-        if (target) target.style.display = 'block';
-      }
-
-      openModal(id) {
-        document.getElementById(id).style.display = 'flex';
-      }
-
-      closeModal(id) {
-        document.getElementById(id).style.display = 'none';
-      }
-
-      openParentPinModal() {
-        document.getElementById('pinInput').value = '';
-        this.openModal('parentPinModal');
-      }
-
-      checkParentPin() {
-        const pin = document.getElementById('pinInput').value;
-        if (pin === '1234') {
-          alert("Parent Area Unlocked! (Analytics, curriculum, and settings access ready).");
-          this.closeModal('parentPinModal');
-        } else {
-          alert("Incorrect PIN. Default is 1234.");
-        }
-      }
-
-      toggleRetro() {
-        document.body.classList.toggle('retro-mode');
-        this.sound.playCorrect();
-      }
-
-      toggleMute() {
-        this.sound.muted = !this.sound.muted;
-        document.getElementById('muteBtn').textContent = this.sound.muted ? '🔇' : '🔊';
-      }
-
-      changeAge(val) { this.currentAge = val; }
-      changeDiff(val) { this.currentDiff = val; }
-
-      startMode(mode) {
-        this.activeMode = mode;
-        document.getElementById('modeTitle').textContent = mode.toUpperCase() + " QUEST";
-        this.navigate('gameplay');
-        this.loadNextWord();
-      }
-
-      loadNextWord() {
-        const list = WORD_BANK[this.currentAge] || WORD_BANK['3-5'];
-        this.activeWordObj = list[Math.floor(Math.random() * list.length)];
-        this.charIndex = 0;
-
-        document.getElementById('currentEmoji').textContent = this.activeWordObj.emoji;
-        document.getElementById('wordHint').textContent = `"${this.activeWordObj.hint}"`;
-
-        const slotsWrap = document.getElementById('wordSlotsWrap');
-        slotsWrap.innerHTML = '';
-        for (let i = 0; i < this.activeWordObj.word.length; i++) {
-          const s = document.createElement('div');
-          s.className = 'slot';
-          if (i === 0) s.classList.add('active');
-          s.textContent = (this.currentDiff === 'beginner') ? this.activeWordObj.word[i] : '?';
-          slotsWrap.appendChild(s);
-        }
-        this.updateKeyHighlight();
-      }
-
-      buildKeyboard() {
-        const rows = [
-          ['Q','W','E','R','T','Y','U','I','O','P'],
-          ['A','S','D','F','G','H','J','K','L'],
-          ['Z','X','C','V','B','N','M']
-        ];
-        const kb = document.getElementById('virtualKeyboard');
-        kb.innerHTML = '';
-
-        rows.forEach(r => {
-          const rowDiv = document.createElement('div');
-          rowDiv.className = 'kb-row';
-          r.forEach(k => {
-            const btn = document.createElement('div');
-            btn.className = 'key-cap';
-            btn.id = `key_${k}`;
-            btn.textContent = k;
-            btn.onclick = () => this.handleKey(k);
-            rowDiv.appendChild(btn);
-          });
-          kb.appendChild(rowDiv);
-        });
-
-        // Spacebar Row
-        const spRow = document.createElement('div');
-        spRow.className = 'kb-row';
-        const spBtn = document.createElement('div');
-        spBtn.className = 'key-cap space-bar';
-        spBtn.id = 'key_SPACE';
-        spBtn.textContent = 'SPACE';
-        spBtn.onclick = () => this.handleKey(' ');
-        spRow.appendChild(spBtn);
-        kb.appendChild(spRow);
-      }
-
-      updateKeyHighlight() {
-        document.querySelectorAll('.key-cap').forEach(k => k.classList.remove('highlight'));
-        if (!this.activeWordObj) return;
-
-        if (this.currentDiff === 'beginner') {
-          const next = this.activeWordObj.word[this.charIndex];
-          if (next) {
-            const id = next === ' ' ? 'key_SPACE' : `key_${next}`;
-            const el = document.getElementById(id);
-            if (el) el.classList.add('highlight');
-          }
-        }
-      }
-
-      handleKey(k) {
-        if (!this.activeWordObj) return;
-        const expected = this.activeWordObj.word[this.charIndex];
-        const slots = document.querySelectorAll('.slot');
-
-        if (k === expected) {
-          this.sound.playCorrect();
-          slots[this.charIndex].className = 'slot correct';
-          slots[this.charIndex].textContent = expected;
-          this.charIndex++;
-          this.streak++;
-          this.tokens += 2;
-          this.wordsTypedToday++;
-          this.updateStats();
-
-          if (this.charIndex >= this.activeWordObj.word.length) {
-            this.sound.playFanfare();
-            this.triggerConfetti();
-            setTimeout(() => this.loadNextWord(), 800);
-          } else {
-            slots[this.charIndex].className = 'slot active';
-            this.updateKeyHighlight();
-          }
-        } else {
-          this.streak = 0;
-          if (this.currentDiff !== 'beginner') this.sound.playMistake();
-          this.updateStats();
-          if (slots[this.charIndex]) {
-            slots[this.charIndex].classList.add('wrong');
-            setTimeout(() => slots[this.charIndex]?.classList.remove('wrong'), 400);
-          }
-        }
-      }
-
-      speakWord() {
-        if (!this.activeWordObj || !('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(this.activeWordObj.word);
-        u.rate = 0.85;
-        window.speechSynthesis.speak(u);
-      }
-
-      triggerPetHelper() {
-        if (!this.activeWordObj) return;
-        document.getElementById('petMnemonicText').textContent = `"${this.activeWordObj.mnemonic}"`;
-        this.openModal('petHelpModal');
-        this.speakWord();
-      }
-
-      updateStats() {
-        document.getElementById('headerTokens').textContent = this.tokens;
-        document.getElementById('headerStreak').textContent = this.streak;
-        document.getElementById('headerLevel').textContent = this.level;
-        document.getElementById('goalsWordCount').textContent = `${this.wordsTypedToday} / 25`;
-
-        localStorage.setItem('jg_tokens', this.tokens);
-        localStorage.setItem('jg_level', this.level);
-        localStorage.setItem('jg_words_today', this.wordsTypedToday);
-      }
-
-      triggerConfetti() {
-        const canvas = document.getElementById('confettiCanvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        let p = Array.from({length: 40}, () => ({
-          x: canvas.width / 2, y: canvas.height / 2,
-          vx: (Math.random() - 0.5) * 12, vy: (Math.random() - 0.7) * 14,
-          color: `hsl(${Math.random()*360}, 100%, 55%)`, size: Math.random()*6 + 4
-        }));
-        const anim = () => {
-          ctx.clearRect(0,0,canvas.width,canvas.height);
-          p.forEach(pt => {
-            pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.25;
-            ctx.fillStyle = pt.color;
-            ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
-          });
-          if (p[0].y < canvas.height + 20) requestAnimationFrame(anim);
-        };
-        anim();
-      }
-    }
-
-    const app = new GameEngine();
-    window.onload = () => app.init();
-  </script>
+  <div class="modal-backdrop" id="runComplete" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="runCompleteHeading">
+      <p class="eyebrow">Round complete</p>
+      <h2 id="runCompleteHeading">You did it, explorer!</h2>
+      <p class="muted" id="runSummary">Every word is a new little victory.</p>
+      <div class="modal-actions">
+        <button class="button button-primary" type="button" data-action="close-run">Back to home</button>
+      </div>
+    </section>
+  </div>
 </body>
 </html>
